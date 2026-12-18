@@ -11,6 +11,7 @@ import win32gui
 from PySide6.QtCore import QObject, QTimer, Qt, Signal
 from PySide6.QtGui import QCursor
 from PySide6.QtWidgets import QMenu, QSystemTrayIcon
+import writing_tools
 
 import storage as store
 from backend import ASR, Backend, Take, join
@@ -43,6 +44,7 @@ class Controller(QObject):
         self.ram = []
         self.retry_index = 0
         self.ready = self.hooks = self.closed = self.warming = False
+        self.suggestion = None
         self.last_health = {}
         self.asr = ASR()
         self.backend = Backend()
@@ -222,6 +224,11 @@ class Controller(QObject):
     def action(self, event):
         if event == "escape":
             self.cancel()
+        elif event == "edit":
+            if not self.take:
+                self.start(editing=True)
+            elif self.take.editing and self.phase == "recording":
+                self.stop()
         elif event == "repaste":
             self.repaste()
         elif event in ("toggle", "translate", "release"):
@@ -235,13 +242,15 @@ class Controller(QObject):
         if self.gpu_state or not self.ready:
             self.warm()
 
-    def start(self, translate=False):
+    def start(self, translate=False, editing=False):
         if self.closed or self.take:
             return
         cfg = self.cfg.copy()
         cfg["chat_ocr"] = bool(cfg.get("chat_ocr") and store.key_for(cfg)
                                and cfg["polish_level"] != "raw" and not store.local_model(cfg))
-        take = self.take = Take(cfg, translate=translate)
+        if editing:
+            cfg["chat_ocr"] = False
+        take = self.take = Take(cfg, translate=translate, editing=editing)
         self.phase = "recording"
         take.target = self.capture_target(cfg)
         rec = self.recorder = Recorder(take)
@@ -264,6 +273,8 @@ class Controller(QObject):
     def started(self, take):
         if self.take is take and self.phase == "recording":
             text = self.t("Translate to English", "译为英文") if take.translate else self.t("Recording", "录音中")
+            if take.editing:
+                text = self.t("Speak your edit", "说出修改要求")
             self.pill.message(text, recording=True, translating=take.translate, zh=self.zh)
             self.sync()
 
@@ -323,6 +334,9 @@ class Controller(QObject):
         if any(f.exception() for f in take.results):
             self.ready = False
             self.clear()
+            if take.editing:
+                self.note("Edit canceled", "未修改")
+                return
             try:
                 take.preserve()
                 self.note("Couldn’t transcribe. Retry from the tray.", "识别失败，录音已暂存，请从托盘重试")
@@ -345,6 +359,8 @@ class Controller(QObject):
 
         def context():
             if take.target:
+                if take.editing:
+                    return {"selection": take.target.result().selection()}
                 return take.target.result().context(take.cfg)
             return {}
 
@@ -361,12 +377,42 @@ class Controller(QObject):
             return
         response = {} if future.exception() else future.result()
         status = response.get("status", "error")
+        if take.editing:
+            if status != "ok" or not response.get("output"):
+                self.clear()
+                self.note("Check selection and text model", "请检查选区和文字模型")
+                return
+            def verify(preview):
+                if self.take is not take:
+                    return
+
+                def checked(f):
+                    if self.take is not take:
+                        return
+                    if f.exception() or not f.result():
+                        self.clear()
+                        self.note("Selection changed. Edit canceled.", "选区已变，未修改")
+                    elif preview:
+                        self.pill.hide()
+                        accepted = writing_tools.preview(self.t, response["output"])
+                        if self.take is not take:
+                            return
+                        if accepted:
+                            QTimer.singleShot(250, lambda: verify(False))
+                        else:
+                            self.clear()
+                    else:
+                        self.paste(take, response["output"])
+
+                self.then(self.input.submit(take.target.result().selection), checked)
+            verify(True)
+            return
         if status == "duplicate":
             self.clear()
             self.note("Already in the field", "输入框已有这段文字")
             return
         text = response.get("output") or raw
-        fallback = status != "ok" and (take.translate or status not in ("raw", "fast", "offline"))
+        fallback = status != "ok" and (take.translate or status not in ("raw", "fast", "offline", "snippet"))
         self.paste(take, text, fallback)
 
     def paste(self, take, text, fallback=False):
@@ -384,7 +430,7 @@ class Controller(QObject):
             if self.take is not take:
                 return
             result = self.last_delivery = "failed" if future.exception() else future.result()
-            if result == "inserted" and take.wavs:
+            if result == "inserted" and take.wavs and not take.editing:
                 target = take.target.result()
                 ms = max(0, round((target.inserted_at - take.stopped) * 1000))
                 self.backend.submit(self.backend.delivered(take.id, ms))
@@ -435,7 +481,14 @@ class Controller(QObject):
             if change == "":
                 self.expire(watch)
             elif change:
-                self.backend.submit(self.backend.edit(uid, change))
+                def suggested(job):
+                    if not job.exception() and job.result():
+                        pair = job.result().get("suggestion")
+                        if pair and len(pair) == 2:
+                            self.suggestion = pair
+                            if not self.take:
+                                self.note("Save this correction in the tray", "可在托盘记住这次纠错")
+                self.then(self.backend.submit(self.backend.edit(uid, change)), suggested)
         self.then(sample or self.input.submit(target.observe), done)
 
     def recover(self):
@@ -565,6 +618,20 @@ class Controller(QObject):
                 title = "".join(chars[:17]) + "…" if len(chars) > 18 else "".join(chars)
                 item(title.replace("&", "&&"), lambda text=text: self.input.submit(copy_text, text))
         menu.addSeparator()
+        item(t("Writing tools…", "写作工具…"), lambda: writing_tools.show(self.hub))
+        item(t("What’s new in 1.4", "1.4 更新说明"), lambda: writing_tools.news(t))
+        if self.suggestion:
+            pair = self.suggestion
+            def remember():
+                try:
+                    data = writing_tools.current()
+                    writing_tools.upsert(data, "replace", *pair)
+                    writing_tools.save(data)
+                    self.suggestion = None
+                    self.note("Correction saved", "已记住纠错")
+                except (ValueError, OSError):
+                    self.note("Couldn’t save", "无法保存")
+            item(t("Remember", "记住纠错") + " · " + " → ".join(pair), remember)
         for page, title in (("history", t("History", "历史记录")), ("dictionary", t("Dictionary", "词典"))):
             item(title, lambda page=page: self.hub.open_page(page))
         if not self.hub.editor:

@@ -14,7 +14,9 @@ Speech recognition runs on your computer. Offline dictation needs no API key. Bo
 | Speech recognition | Apple Silicon via MLX | CPU or compatible NVIDIA GPU via CUDA |
 | Get started | [Install on macOS](#install) | [Install on Windows](Windows/README.md) |
 
-[Download source ZIP for both platforms](https://github.com/ninoyao/FlowType/archive/refs/heads/main.zip) · [What’s new in 1.3](CHANGELOG.md) · [MIT license](LICENSE)
+[Download source ZIP for both platforms](https://github.com/ninoyao/FlowType/archive/refs/heads/main.zip) · [What’s new in 1.4](CHANGELOG.md) · [MIT license](LICENSE)
+
+**New in 1.4** · Open Dictionary → Writing tools for replacements, snippets, app modes and voice edits with a preview. [Examples](docs/WRITING.md) · [Release notes](CHANGELOG.md) · [Mobile developer previews](docs/MOBILE_PREVIEW.md)
 
 ## macOS guide
 

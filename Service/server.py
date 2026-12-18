@@ -136,6 +136,7 @@ async def _finish(u: Utterance):
             return dict(known)
     try:
         config = store.settings()
+        config["writing"] = {} if u.benchmark else store.read("writing.json")
         if u.benchmark:
             # Use the same offline polish path even when a live key is saved.
             config["provider"] = "off"
@@ -158,6 +159,20 @@ async def _finish(u: Utterance):
             (uid, time.time(), u.raw, text, u.mode, status, u.asr_ms, took,
              backend_ms, backend_ms, u.audio_ms or None))
     return {"output": text, "status": status, "polish_ms": took}
+
+
+class Command(BaseModel):
+    selection: str = Field(min_length=1, max_length=4000)
+    instruction: str = Field(min_length=1, max_length=600)
+
+
+@app.post("/command")
+async def command(item: Command):
+    # No history, surrounding text, OCR or automatic retry for selection edits.
+    cfg = store.settings()
+    text, status = await language.polish(item.instruction, "edit", {"selection": item.selection},
+                                        [], cfg, {}, store.key_for(cfg), local_infer=rewriter.generate)
+    return {"output": text, "status": status}
 
 
 class Delivery(BaseModel):
@@ -193,7 +208,10 @@ async def edit(item: Edit):
     with store.db() as con:
         found = con.execute("""UPDATE history SET final=?,edited=? WHERE id=? AND created>=?""",
                             (item.final, time.time(), str(item.id), time.time() - 600)).rowcount
-    return {"ok": bool(found)}
+        row = con.execute("SELECT output FROM history WHERE id=? AND mode='dictate' AND status NOT IN ('snippet','raw') AND ax_confirmed=1",
+                          (str(item.id),)).fetchone() if found else None
+    changes = language._changes(row[0], item.final) if row else set()
+    return {"ok": bool(found), "suggestion": list(next(iter(changes))) if len(changes) == 1 else []}
 
 
 @app.get("/history")

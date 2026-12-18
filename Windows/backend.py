@@ -237,6 +237,7 @@ class Take:
     cfg: dict
     id: UUID = field(default_factory=uuid4)
     translate: bool = False
+    editing: bool = False
     stopped: float = 0
     wavs: list = field(default_factory=list)
     results: list = field(default_factory=list)
@@ -297,6 +298,8 @@ class Backend:
 
     async def finish(self, take, raw, context, cost):
         import server
+        if take.editing:
+            return await server.command(server.Command(instruction=raw, selection=context.get("selection", "")))
         body = server.Utterance(
             id=take.id, mode="translate" if take.translate else "dictate", raw=raw,
             context=limited(context, take.cfg, take.translate), asr_ms=cost,

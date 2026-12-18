@@ -14,7 +14,9 @@
 | 语音识别 | Apple Silicon（MLX） | CPU 或兼容的 NVIDIA 显卡（CUDA） |
 | 开始使用 | [在 macOS 上安装](#macos-使用指南) | [在 Windows 上安装](Windows/README.zh-CN.md) |
 
-[下载双平台源码 ZIP](https://github.com/ninoyao/FlowType/archive/refs/heads/main.zip) · [1.3 更新说明](CHANGELOG.md) · [MIT 许可证](LICENSE)
+[下载双平台源码 ZIP](https://github.com/ninoyao/FlowType/archive/refs/heads/main.zip) · [1.4 更新说明](CHANGELOG.md) · [MIT 许可证](LICENSE)
+
+**1.4 新功能** · 在「词典 → 写作工具」添加指定纠错、快捷短语和应用模式，或启用带预览的语音编辑。[使用示例](docs/WRITING.md) · [更新说明](CHANGELOG.md) · [移动端开发预览](docs/MOBILE_PREVIEW.md)
 
 ## macOS 使用指南
 

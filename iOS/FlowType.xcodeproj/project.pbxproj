@@ -1,0 +1,455 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 46;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		4327DEFEF5F887D9640A8AE5 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 78A3F23E89D198E1CE2F6BDB /* Foundation.framework */; };
+		4D3E456F83D9A687DD1CF64B /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 78A3F23E89D198E1CE2F6BDB /* Foundation.framework */; };
+		526D29081D8EC50503F42E05 /* Keyboard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 12815E0D64293F0F7EE5B4FB /* Keyboard.swift */; };
+		7F7DF2EF8E296C8FC351C8D2 /* Dictation.swift in Sources */ = {isa = PBXBuildFile; fileRef = C6F55B3D28EE77D7D5CEB0AB /* Dictation.swift */; };
+		9B58C6ED823E522468E1AC4D /* Writing.swift in Sources */ = {isa = PBXBuildFile; fileRef = CD91843F64989F5697F0AC75 /* Writing.swift */; };
+		CBBEAC74B5FDE91A69A7B0A5 /* FlowTypeKeyboard.appex in Embed keyboard */ = {isa = PBXBuildFile; fileRef = C66D6210343DC6092282810C /* FlowTypeKeyboard.appex */; };
+		CFA48CE90921BA8F39291014 /* FlowType.swift in Sources */ = {isa = PBXBuildFile; fileRef = 22F551A56D36164E1ADDBE1D /* FlowType.swift */; };
+		DEF6F7C26452E7E6878A7F5F /* Handoff.swift in Sources */ = {isa = PBXBuildFile; fileRef = 23B4A2A1A733209051A594F9 /* Handoff.swift */; };
+		F508846660BAE2A95EF0C6F5 /* Handoff.swift in Sources */ = {isa = PBXBuildFile; fileRef = 23B4A2A1A733209051A594F9 /* Handoff.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		76BEA601A6921579646DD978 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = F5B804318F3522C042BE4ACD /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 223A3E8973CC83D5E8FB6DCE;
+			remoteInfo = FlowTypeKeyboard;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		C1052B1A0EEF7B728D979028 /* Embed keyboard */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				CBBEAC74B5FDE91A69A7B0A5 /* FlowTypeKeyboard.appex in Embed keyboard */,
+			);
+			name = "Embed keyboard";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		12815E0D64293F0F7EE5B4FB /* Keyboard.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Keyboard.swift; sourceTree = "<group>"; };
+		22F551A56D36164E1ADDBE1D /* FlowType.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = FlowType.swift; sourceTree = "<group>"; };
+		23B4A2A1A733209051A594F9 /* Handoff.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Handoff.swift; sourceTree = "<group>"; };
+		287BC9D51FFE753F7C953FED /* FlowType.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = FlowType.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		78A3F23E89D198E1CE2F6BDB /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.0.sdk/System/Library/Frameworks/Foundation.framework; sourceTree = DEVELOPER_DIR; };
+		C66D6210343DC6092282810C /* FlowTypeKeyboard.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = FlowTypeKeyboard.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		C6F55B3D28EE77D7D5CEB0AB /* Dictation.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = Dictation.swift; path = ../Shared/Sources/FlowTypeCore/Dictation.swift; sourceTree = "<group>"; };
+		CD91843F64989F5697F0AC75 /* Writing.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = Writing.swift; path = ../Shared/Sources/FlowTypeCore/Writing.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		8C5ABAE6AB2A52417F41A04F /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				4D3E456F83D9A687DD1CF64B /* Foundation.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		E9481D52824CA8CAE2952B78 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				4327DEFEF5F887D9640A8AE5 /* Foundation.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		04205A90D2DCA2714F4E3AB8 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				E6AF4D94B1E9F3F3DF09B92A /* iOS */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		8920829151897DB920D87B70 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				287BC9D51FFE753F7C953FED /* FlowType.app */,
+				C66D6210343DC6092282810C /* FlowTypeKeyboard.appex */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		BDB6499B45781314F86C5BFB = {
+			isa = PBXGroup;
+			children = (
+				8920829151897DB920D87B70 /* Products */,
+				04205A90D2DCA2714F4E3AB8 /* Frameworks */,
+				23B4A2A1A733209051A594F9 /* Handoff.swift */,
+				22F551A56D36164E1ADDBE1D /* FlowType.swift */,
+				CD91843F64989F5697F0AC75 /* Writing.swift */,
+				C6F55B3D28EE77D7D5CEB0AB /* Dictation.swift */,
+				12815E0D64293F0F7EE5B4FB /* Keyboard.swift */,
+			);
+			sourceTree = "<group>";
+		};
+		E6AF4D94B1E9F3F3DF09B92A /* iOS */ = {
+			isa = PBXGroup;
+			children = (
+				78A3F23E89D198E1CE2F6BDB /* Foundation.framework */,
+			);
+			name = iOS;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		223A3E8973CC83D5E8FB6DCE /* FlowTypeKeyboard */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 06C6525878510D2339FA1179 /* Build configuration list for PBXNativeTarget "FlowTypeKeyboard" */;
+			buildPhases = (
+				366E1D0AC331BF90B74396F9 /* Sources */,
+				8C5ABAE6AB2A52417F41A04F /* Frameworks */,
+				E1C6AEBE31B8E1ABAC9DE9C7 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = FlowTypeKeyboard;
+			productName = FlowTypeKeyboard;
+			productReference = C66D6210343DC6092282810C /* FlowTypeKeyboard.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		E5AC90228CA3DC4F9180CD7C /* FlowType */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 1EC148504611312FC94D5D9F /* Build configuration list for PBXNativeTarget "FlowType" */;
+			buildPhases = (
+				E63FCD7AA5B503C3E226F7DC /* Sources */,
+				E9481D52824CA8CAE2952B78 /* Frameworks */,
+				93495D076AA6B8FB98728F0A /* Resources */,
+				C1052B1A0EEF7B728D979028 /* Embed keyboard */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				66BB8E16E3A1D7D152979DA9 /* PBXTargetDependency */,
+			);
+			name = FlowType;
+			productName = FlowType;
+			productReference = 287BC9D51FFE753F7C953FED /* FlowType.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		F5B804318F3522C042BE4ACD /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				LastSwiftUpdateCheck = 1600;
+				LastUpgradeCheck = 1600;
+			};
+			buildConfigurationList = 8A544402E36D0CCB71F7EEA6 /* Build configuration list for PBXProject "FlowType" */;
+			compatibilityVersion = "Xcode 3.2";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = BDB6499B45781314F86C5BFB;
+			minimizedProjectReferenceProxies = 0;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 8920829151897DB920D87B70 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				E5AC90228CA3DC4F9180CD7C /* FlowType */,
+				223A3E8973CC83D5E8FB6DCE /* FlowTypeKeyboard */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		93495D076AA6B8FB98728F0A /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		E1C6AEBE31B8E1ABAC9DE9C7 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		366E1D0AC331BF90B74396F9 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				DEF6F7C26452E7E6878A7F5F /* Handoff.swift in Sources */,
+				526D29081D8EC50503F42E05 /* Keyboard.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		E63FCD7AA5B503C3E226F7DC /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				F508846660BAE2A95EF0C6F5 /* Handoff.swift in Sources */,
+				CFA48CE90921BA8F39291014 /* FlowType.swift in Sources */,
+				9B58C6ED823E522468E1AC4D /* Writing.swift in Sources */,
+				7F7DF2EF8E296C8FC351C8D2 /* Dictation.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		66BB8E16E3A1D7D152979DA9 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = FlowTypeKeyboard;
+			target = 223A3E8973CC83D5E8FB6DCE /* FlowTypeKeyboard */;
+			targetProxy = 76BEA601A6921579646DD978 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		0987AA1C210FAB2725CD86A5 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		2414D8E4699877806D42464A /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_ENTITLEMENTS = Shared.entitlements;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = FlowType.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				PRODUCT_BUNDLE_IDENTIFIER = local.flowtype.mobile;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		434576AE35B4FA0A163B2D40 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		55757393F50005F03A2334CE /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_ENTITLEMENTS = Shared.entitlements;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = FlowTypeKeyboard.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				PRODUCT_BUNDLE_IDENTIFIER = local.flowtype.mobile.keyboard;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		5B3C2BED1F867B26A62B4583 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_ENTITLEMENTS = Shared.entitlements;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = FlowType.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				PRODUCT_BUNDLE_IDENTIFIER = local.flowtype.mobile;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		5E00A9D5CCF50A0ADBD6A2F2 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_ENTITLEMENTS = Shared.entitlements;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = FlowTypeKeyboard.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				PRODUCT_BUNDLE_IDENTIFIER = local.flowtype.mobile.keyboard;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		06C6525878510D2339FA1179 /* Build configuration list for PBXNativeTarget "FlowTypeKeyboard" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				5E00A9D5CCF50A0ADBD6A2F2 /* Release */,
+				55757393F50005F03A2334CE /* Debug */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		1EC148504611312FC94D5D9F /* Build configuration list for PBXNativeTarget "FlowType" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				5B3C2BED1F867B26A62B4583 /* Release */,
+				2414D8E4699877806D42464A /* Debug */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		8A544402E36D0CCB71F7EEA6 /* Build configuration list for PBXProject "FlowType" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				0987AA1C210FAB2725CD86A5 /* Debug */,
+				434576AE35B4FA0A163B2D40 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = F5B804318F3522C042BE4ACD /* Project object */;
+}

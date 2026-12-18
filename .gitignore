@@ -86,3 +86,11 @@ models/
 *.safetensors
 *.gguf
 *.bin
+
+# Private writing profiles and mobile packages
+writing.json
+FlowType-writing*.json
+*.apk
+*.idsig
+*.keystore
+*.ipa

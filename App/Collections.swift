@@ -65,6 +65,7 @@ private struct Transcript: View {
         }
         if item.mode == "dictate" {
             switch item.status {
+            case "snippet": result.append(L("快捷短语", "Snippet"))
             case "fast": result.append(L("短句加速", "Fast path"))
             case "raw": result.append(L("原样", "Verbatim"))
             case "guarded": result.append(L("校验回退", "Safety fallback"))
@@ -111,6 +112,9 @@ private struct Transcript: View {
                     .accessibilityLabel(expanded ? L("收起", "Collapse") : L("查看原稿与耗时", "Show Transcript and Timing"))
             }.buttonStyle(.plain)
             if expanded {
+                Button(L("添加纠错…","Add correction…")) {
+                    WritingTools.show(item.final == nil ? item.raw : item.output, display)
+                }
                 VStack(alignment: .leading, spacing: 12) {
                     if item.final != nil { version(L("输入时", "Text Before Edits"), item.output) }
                     if item.raw != item.output { version(L("识别原稿", "Original Transcript"), item.raw) }
@@ -264,6 +268,7 @@ struct LexiconPage: View {
             HStack {
                 Text(L("词典", "Dictionary")).font(.system(size: 34, weight: .bold))
                 Spacer()
+                Button(L("写作工具","Writing tools")) { WritingTools.show() }
                 Button { model.newWord = true } label: { Label(L("新词", "New Term"), systemImage: "plus").padding(.horizontal, 5) }
                     .buttonStyle(.borderedProminent).controlSize(.large).keyboardShortcut("n", modifiers: .command)
             }

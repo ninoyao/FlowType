@@ -77,6 +77,7 @@ final class Hotkeys {
     var onAction: (TriggerGesture.Action) -> Void = { _ in }
     var onEscape: () -> Bool = { false }
     var onReturn: () -> Void = {}
+    var onEditCommand: (Int) -> Bool = { _ in false }
     var onRepaste: () -> Void = {}
     private var gesture = TriggerGesture()
     var useFn: Bool {
@@ -161,6 +162,10 @@ final class Hotkeys {
         if code == 36 || code == 76 { onReturn() }
         if code == 53 && onEscape() { swallowed.insert(code); return true }
         let flags = event.flags.intersection([.maskControl,.maskCommand,.maskAlternate,.maskShift])
+        if flags == [.maskControl, .maskCommand], [14,38,40].contains(Int(code)), onEditCommand(Int(code)) {
+            swallowed.insert(code)
+            return true
+        }
         if code == 9 && flags == [.maskControl, .maskCommand] {
             onRepaste()
             swallowed.insert(code)

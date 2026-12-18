@@ -1,8 +1,10 @@
 # FlowType Windows 版
 
-[English](README.md) · **简体中文** · [FlowType 1.3 功能介绍](../README.zh-CN.md)
+[English](README.md) · **简体中文** · [FlowType 1.4 功能介绍](../README.zh-CN.md)
 
 Windows x64 预览版在系统托盘运行。中英文听写在本机完成，无需 API 密钥。安装器会自动检测硬件，优先使用兼容的 NVIDIA 显卡，否则使用 CPU。清理规则、润色校验、历史数据库、词典和个性化学习与 Mac 版共用代码。
+
+**1.4 新功能** · 在「词典 → 写作工具」添加指定纠错、快捷短语和应用模式，或启用带预览的语音编辑。[使用示例](../docs/WRITING.md) · [更新说明](../CHANGELOG.md) · [移动端开发预览](../docs/MOBILE_PREVIEW.md)
 
 ## 安装和首次听写
 

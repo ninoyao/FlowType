@@ -74,12 +74,15 @@ class Hotkeys(QObject):
         self.active = self.dual = self.pending = self.recording = False
         self.f8_pressed = False
         self.before_return = None
+        self.edit_key = None
         self.trigger = vk.VK_RCONTROL
         self.thread = None
         self.thread_id = None
         self.swallowed = set()
 
     def configure(self, config):
+        key = config.get("edit_key")
+        self.edit_key = ord(key) if key in ("E", "J", "K") else None
         self.trigger = vk.VK_F8 if config["trigger_key"] == "f8" else vk.VK_RCONTROL
         self.dual = config["trigger"] == "dual"
         self.reset()
@@ -90,7 +93,7 @@ class Hotkeys(QObject):
         self.pending = False
 
     def _event(self, event, now):
-        if event in ("escape", "repaste"):
+        if event in ("escape", "repaste", "edit"):
             self.action.emit(event)
             return
         if event == "timer" and self.recording and not self.gesture.holding:
@@ -139,6 +142,11 @@ class Hotkeys(QObject):
                         self.raw.emit("interrupt", time.monotonic())
                     if key == vk.VK_RETURN and self.before_return:
                         self.before_return()
+                    if (key == self.edit_key and _down(vk.VK_LCONTROL) and _down(vk.VK_LMENU)
+                            and not _down(vk.VK_SHIFT) and not _down(vk.VK_RMENU)):
+                        self.swallowed.add(key)
+                        self.raw.emit("edit", time.monotonic())
+                        return 1
                     repaste = (key == ord("V") and _down(vk.VK_CONTROL) and _down(vk.VK_LMENU)
                                and not _down(vk.VK_SHIFT) and not _down(vk.VK_RMENU))
                     if repaste or (key == vk.VK_ESCAPE and self.active):

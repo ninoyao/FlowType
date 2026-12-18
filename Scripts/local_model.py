@@ -116,6 +116,9 @@ def compact(messages):
         system, prompt = _ZH, f"原文：{raw}\n校对结果："
     else:
         system, prompt = _EN, f"Text: {raw}\nCleaned text:"
+    marker = "\nStyle preference, preserve meaning, facts and numbers: "
+    if not translate and marker in messages[0]["content"]:
+        system += marker + messages[0]["content"].split(marker, 1)[1][:1200]
     return [{"role": "system", "content": system}, {"role": "user", "content": prompt}], raw, translate
 
 

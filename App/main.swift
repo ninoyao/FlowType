@@ -53,6 +53,21 @@ final class FlowType: NSObject, NSApplicationDelegate, NSMenuDelegate, NSWindowD
         keys.onAction = { [weak self] in self?.action($0) }
         keys.onEscape = { [weak self] in self?.cancel() ?? false }
         keys.onReturn = { [weak self] in self?.context.beforeReturn() }
+        NotificationCenter.default.addObserver(forName: .writingVocabulary, object: nil, queue: .main) { [weak self] _ in
+            self?.prefs = Preferences()
+            self?.hub?.prefs = Preferences()
+        }
+        keys.onEditCommand = { [weak self] code in
+            guard let self, !self.dormant, [14:"E", 38:"J", 40:"K"][code] == WritingTools.key else { return false }
+            if self.take == nil {
+                let t = Utterance()
+                t.editing = true
+                self.take = t
+                self.context.begin(t.id, ocrLines: 0)
+                self.action(.toggle(false))
+            } else if self.take?.editing == true { self.action(.finish) }
+            return true
+        }
         keys.onRepaste = { [weak self] in self?.repaste() }
         mic.onReady = { [weak self] id in self?.inputReady(id) }
         mic.onReleased = { [weak self] in self?.syncHub(); self?.diagnose() }
@@ -87,7 +102,11 @@ final class FlowType: NSObject, NSApplicationDelegate, NSMenuDelegate, NSWindowD
             }
         }
         context.onEdit = { [weak self] id, final in
-            self?.api.call("edit", json: ["id": id.uuidString, "final": final]) { [weak self] _ in
+            self?.api.call("edit", json: ["id": id.uuidString, "final": final]) { [weak self] reply in
+                if let pair = reply?["suggestion"] as? [String], pair.count == 2 {
+                    self?.suggestion = pair
+                    if self?.take == nil { self?.pill.show(L("可在菜单中记住这次纠错", "Save this correction in the menu"), seconds: 2) }
+                }
                 self?.hub?.refresh()
             }
         }
@@ -275,7 +294,7 @@ final class FlowType: NSObject, NSApplicationDelegate, NSMenuDelegate, NSWindowD
 
     private func inputReady(_ id: UUID) {
         guard let current = take, current.id == id, current.phase == .recording else { return }
-        pill.show(current.translating ? L("译为英文", "Translating to English") : L("录音中", "Recording"), recording: true, translating: current.translating)
+        pill.show(current.editing ? L("说出修改要求","Speak your edit") : current.translating ? L("译为英文", "Translating to English") : L("录音中", "Recording"), recording: true, translating: current.translating)
         let mute = current.mute
         if let volume = current.requestedCueVolume {
             current.cueVolume = volume
@@ -341,6 +360,7 @@ final class FlowType: NSObject, NSApplicationDelegate, NSMenuDelegate, NSWindowD
     }
     private func finalize(_ t: Utterance) {
         guard t.ready, take === t, t.phase == .recognizing else { return }
+        if t.failed && t.editing { _ = cancel(); pill.show(L("未修改","Edit canceled"), seconds: 2); return }
         if t.failed {
             context.cancel(t.id)
             take = nil
@@ -363,6 +383,7 @@ final class FlowType: NSObject, NSApplicationDelegate, NSMenuDelegate, NSWindowD
             return
         }
         t.phase = .polishing
+        if t.editing { command(t, raw); return }
         if cloud && (t.translating || prefs.polishLevel != "raw") { pill.show(t.translating ? L("翻译中…", "Translating…") : L("润色中…", "Polishing…")) }
         context.collect(t.id) { [weak self] data in
             guard let self, self.take === t else { return }
@@ -416,6 +437,57 @@ final class FlowType: NSObject, NSApplicationDelegate, NSMenuDelegate, NSWindowD
             }
         }
     }
+    private func command(_ t: Utterance, _ raw: String) {
+        pill.show(L("正在编辑…","Editing…"))
+        context.selected(t.id) { [weak self] selection in
+            guard let self, self.take === t else { return }
+            guard let selection else {
+                _ = self.cancel()
+                self.pill.show(L("请先在可编辑区域选中文字","Select text in an editable field first"), seconds: 2)
+                return
+            }
+            self.api.call("command", json: ["instruction":raw, "selection":selection],
+                          timeout: Double(self.prefs.timeout)/1000 + 1) { [weak self] result in
+                guard let self, self.take === t else { return }
+                guard result?["status"] as? String == "ok", let output = result?["output"] as? String,
+                      !output.isEmpty else {
+                    _ = self.cancel()
+                    self.pill.show(L("未修改，请检查文字模型","No change. Check the text model."), seconds: 2)
+                    return
+                }
+                self.context.selected(t.id) { [weak self] check in
+                    guard let self, self.take === t else { return }
+                    guard check == selection else { _ = self.cancel(); return }
+                    self.pill.hide()
+                    let original = NSWorkspace.shared.frontmostApplication
+                    let alert = NSAlert()
+                    alert.messageText = L("替换选中文字？","Replace selected text?")
+                    let scroll = NSTextView.scrollableTextView()
+                    scroll.frame = NSRect(x: 0, y: 0, width: 440, height: 190)
+                    if let view = scroll.documentView as? NSTextView {
+                        view.isEditable = false
+                        view.string = output
+                    }
+                    alert.accessoryView = scroll
+                    alert.addButton(withTitle: L("取消","Cancel"))
+                    alert.addButton(withTitle: L("替换","Replace"))
+                    NSApp.activate()
+                    let replace = alert.runModal() == .alertSecondButtonReturn
+                    guard self.take === t else { return }
+                    if NSApp.isActive { original?.activate(options: []) }
+                    guard replace else { _ = self.cancel(); return }
+                    DispatchQueue.main.asyncAfter(deadline: .now() + 0.25) {
+                        guard self.take === t else { return }
+                        self.context.selected(t.id) { check in
+                            guard self.take === t else { return }
+                            if check == selection { self.paste(t, output, fallback: false) }
+                            else { _ = self.cancel(); self.pill.show(L("选区已变，未修改","Selection changed. Edit canceled."), seconds: 2) }
+                        }
+                    }
+                }
+            }
+        }
+    }
     private func paste(_ t: Utterance, _ text: String, fallback: Bool) {
         t.phase = .pasting
         pill.hide()
@@ -459,6 +531,20 @@ final class FlowType: NSObject, NSApplicationDelegate, NSMenuDelegate, NSWindowD
         context.collect(t.id) { [weak self] _ in self?.paste(t, last, fallback: false) }
     }
 
+    private var suggestion: [String]?
+    @objc private func rememberEdit() {
+        guard let pair = suggestion else { return }
+        do {
+            var profile = try WritingTools.profile()
+            profile.add(WritingRule("replace", pair[0], pair[1]))
+            try WritingTools.save(profile)
+            NotificationCenter.default.post(name: .writingUpdated, object: nil)
+            suggestion = nil
+            pill.show(L("已记住纠错","Correction saved"), seconds: 2)
+        } catch { pill.show(L("无法保存","Couldn’t save"), seconds: 2) }
+    }
+    @objc private func openWriting() { WritingTools.show() }
+    @objc private func news() { WritingTools.news() }
     func menuNeedsUpdate(_ menu: NSMenu) {
         menu.removeAllItems()
         func row(_ title: String, _ action: Selector? = nil, _ key: String = "") -> NSMenuItem {
@@ -519,6 +605,11 @@ final class FlowType: NSObject, NSApplicationDelegate, NSMenuDelegate, NSWindowD
         }
         menu.addItem(.separator())
         _ = row(L("历史记录…", "History…"), #selector(openActivity))
+        if let pair = suggestion {
+            _ = row(L("记住纠错","Remember") + " · " + pair.joined(separator: " → "), #selector(rememberEdit))
+        }
+        _ = row(L("写作工具…","Writing tools…"), #selector(openWriting))
+        _ = row(L("1.4 更新说明…","What’s new in 1.4…"), #selector(news))
         _ = row(L("词典…", "Dictionary…"), #selector(openLexicon))
         if hub?.options != true {
             let soundItem = row(L("录音提示音", "Interaction Sounds"), #selector(toggleSounds))

@@ -1,8 +1,8 @@
 # Sharing dictation across Mac, iPhone and a keyboard extension
 
-**Status in 1.3** · The Mac app uses the [FlowTypeCore Swift package](../Shared/Package.swift) sources for transcript assembly and the versioned finish request and response. Its checks run with the macOS Command Line Tools. The iPhone app and keyboard are proposed clients. This release has no iOS binary or paired network service.
+**1.4 source preview** · [Build and test iOS and Android](MOBILE_PREVIEW.md). The design below describes the 1.3 baseline. The iOS app now uses the shared writing rules, system speech recognition and an explicit, time-limited keyboard handoff. No paired network service is required.
 
-**当前进度** · macOS 已实际使用共享 Swift 核心，包含中英分段拼接、上下文限制、版本化请求、回退和去重结果处理。手机 App 负责录音与识别，键盘只在用户明确选择时插入结果。后半部分是后续开发方案，尚未在 iPhone 上构建或验证。
+**1.4 开发预览** · [移动端构建和测试](MOBILE_PREVIEW.md)。下方保留 1.3 架构设计作为参考。
 
 ## Boundaries
 

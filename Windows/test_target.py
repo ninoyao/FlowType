@@ -59,6 +59,7 @@ class TargetTests(TestCase):
               patch.object(t, "StagedText", side_effect=AssertionError)):
             target = t.Target.capture()
             self.assertEqual(target.context({})["before"], left)
+            self.assertEqual(target.selection(), "上海")
             self.assertEqual(target.paste("London", {}), "inserted")
             copy.assert_not_called()
             self.assertEqual(gui.GetWindowText(child), left + "London" + right)

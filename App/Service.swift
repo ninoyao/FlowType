@@ -70,6 +70,7 @@ final class Utterance {
     var phase: Phase = .pending
     let id = UUID()
     var translating = false
+    var editing = false
     var mute = false
     var requestedCueVolume: Double?
     var cueVolume: Double?

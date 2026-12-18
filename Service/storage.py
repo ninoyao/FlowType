@@ -117,7 +117,7 @@ def setup():
 def recent():
     with db() as con:
         return [r[0] for r in con.execute("""
-            SELECT coalesce(final,output) FROM history WHERE created>=? AND status<>'raw' AND output<>''
+            SELECT coalesce(final,output) FROM history WHERE created>=? AND status NOT IN ('raw','snippet') AND output<>''
             ORDER BY created DESC LIMIT 3""", (time.time() - 600,))]
 
 
@@ -125,7 +125,7 @@ def review_week():
     import language
     with db() as con:
         rows = [dict(r) for r in con.execute(
-            "SELECT * FROM history WHERE created>=? ORDER BY created", (time.time() - 7 * 86400,))]
+            "SELECT * FROM history WHERE status<>'snippet' AND created>=? ORDER BY created", (time.time() - 7 * 86400,))]
     # Do not mix clipboard-only results, old estimates or failed AX checks
     # into the measured stop-to-visible-text distribution.
     for row in rows:

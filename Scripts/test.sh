@@ -17,6 +17,6 @@ for suite in Audio Context Input Sounds HUD Library TermList; do
     swiftc "${options[@]}" -O App/Localization.swift "${files[@]}" "Tests/${suite}Tests.swift" -o ".build/${suite}Tests"
     ".build/${suite}Tests"
 done
-swiftc "${options[@]}" -D FLOWTYPE_PREVIEW App/{Audio,Collections,Hub,LibraryStore,Localization,Options,Overview,Settings,TermList}.swift \
+swiftc "${options[@]}" -D FLOWTYPE_PREVIEW Shared/Sources/FlowTypeCore/Writing.swift App/{WritingTools,Audio,Collections,Hub,LibraryStore,Localization,Options,Overview,Settings,TermList}.swift \
     Tests/HubTests.swift -o .build/HubTests
 .build/HubTests

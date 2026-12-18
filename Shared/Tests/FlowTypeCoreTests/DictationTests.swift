@@ -4,6 +4,14 @@ import FlowTypeCore
 // Runnable with Command Line Tools alone, including installations without XCTest.
 @main struct DictationTests {
     static func main() throws {
+        var p = WritingProfile()
+        p.add(WritingRule("replace","Data","Other"))
+        p.add(WritingRule("replace","Data Bricks","Databricks"))
+        p.add(WritingRule("snippet","hello","Line one\nLine two"))
+        try p.validate()
+        equal(p.expand("在data bricks看DataSet"), "在Databricks看DataSet")
+        equal(p.expand("Hello。"), "Line one\nLine two")
+        equal(p.expand("hello world"), "hello world")
         testSegments()
         try testWireFormat()
         try testRecovery()

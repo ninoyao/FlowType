@@ -1,3 +1,29 @@
+# FlowType 1.4 · 2026-12-18
+
+## English
+
+**Teach FlowType a correction once.** Open Dictionary → Writing tools, enter “Data Bricks” and “Databricks”, then choose Add or update. You can also start from a History entry or save an eligible spelling change from the waveform menu.
+
+- Speak a shortcut phrase by itself to insert a saved template. Try optional numbered lists, paragraph breaks, SQL phrases and variable names.
+- Set a writing prompt for a particular app or supply English equivalents for recurring translation terms.
+- Enable Voice edit, select text and speak an instruction. Review before replacing. Cloud editing sends selected text and the instruction to your chosen provider.
+- Export or sync rules using a file you control. Keep the plain-text export private.
+- Windows x64 preview includes CPU and NVIDIA recognition. [Mobile source previews](docs/MOBILE_PREVIEW.md) use the system recognizer.
+
+**Upgrade** with the full Mac installer or quit the Windows tray app and rerun Windows/Install.cmd. Existing settings and history stay in place. [Writing tools guide](docs/WRITING.md)
+
+## 简体中文
+
+**识别错了，可以直接教 FlowType 改正。** 打开「词典 → 写作工具」，填入 Data Bricks 和 Databricks，点击「添加或更新」。也可以从历史记录添加，或在波形菜单保存检测到的拼写修改。
+
+- 单独说出触发词即可展开多行模板。可选自动编号、分段、SQL 和变量名格式。
+- 为不同应用设置写作提示词，给常用术语指定英文译法。
+- 开启语音编辑，选中文字并说出修改要求，预览后再替换。云端编辑会发送所选文字和指令。
+- 通过自选文件导出或同步规则。请保管好明文导出文件。
+- Windows x64 预览版支持 CPU 和 NVIDIA 加速。[移动端源码预览](docs/MOBILE_PREVIEW.md) 使用系统语音识别。
+
+**升级方式** · Mac 运行完整安装器，Windows 从托盘退出后再次运行 Windows/Install.cmd。保留已有设置和历史。[写作工具使用指南](docs/WRITING.md)
+
 # FlowType 1.3.0 · 2026-12-15
 
 ## English

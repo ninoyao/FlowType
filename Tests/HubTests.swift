@@ -110,6 +110,12 @@ import SQLite3
         let app = NSApplication.shared
         _ = app.setActivationPolicy(.accessory)
         app.finishLaunching()
+        var profile = WritingProfile()
+        profile.add(WritingRule("replace", "Data Bricks", "Databricks"))
+        try WritingTools.save(profile)
+        let savedProfile = try WritingTools.profile()
+        precondition(savedProfile.rules == profile.rules)
+        try render(WritingEditor(key: "Data Bricks", value: "Databricks"), as: "writing")
         let model = HubModel(Preferences())
         precondition(model.prefs.vocabulary.isEmpty)
         precondition(L10n.resolve("system", preferred: ["en-US", "zh-Hans-FI"]) == "en")

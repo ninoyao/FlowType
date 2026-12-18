@@ -1,8 +1,10 @@
 # FlowType for Windows
 
-**English** · [简体中文](README.zh-CN.md) · [FlowType 1.3 features](../README.md)
+**English** · [简体中文](README.zh-CN.md) · [FlowType 1.4 features](../README.md)
 
 The x64 preview runs in the notification area on Windows 10 and 11. It uses the same local cleanup, rewrite validation, vocabulary, SQLite history and weekly learning code as the Mac app. Dictation runs locally. The installer automatically selects NVIDIA acceleration on compatible PCs and CPU recognition elsewhere. No API key or separate server is needed.
+
+**New in 1.4** · Open Dictionary → Writing tools for replacements, snippets, app modes and voice edits with a preview. [Examples](../docs/WRITING.md) · [Release notes](../CHANGELOG.md) · [Mobile developer previews](../docs/MOBILE_PREVIEW.md)
 
 ## Install
 

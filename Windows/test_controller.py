@@ -452,6 +452,16 @@ class Lifecycle(unittest.TestCase):
             self.assertEqual(send(vk.VK_ESCAPE, 0x80), 1)
             self.assertIsNone(c.take)
 
+    def test_voice_edit_unavailable_does_not_insert_instruction(self):
+        c = self.controller
+        self.decode.side_effect = [("Make it", 8), ("shorter", 12)]
+        self.target.selection.return_value = ""
+        c.action("edit")
+        c.action("edit")
+        self.wait(lambda: c.phase == "idle")
+        self.target.paste.assert_not_called()
+        self.assertEqual(self.history(), [])
+
     def test_two_segments_finish_once_observe_and_repasting(self):
         c = self.controller
         self.decode.side_effect = [("Good", 8), ("morning", 12)]

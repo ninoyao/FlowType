@@ -62,7 +62,7 @@ public struct FinishReply: Decodable, Sendable {
 
     public func usedFallback(for mode: DictationMode) -> Bool {
         if mode == .translate { return status != "ok" }
-        return !["ok", "raw", "fast", "offline"].contains(status)
+        return !["ok", "raw", "fast", "offline", "snippet"].contains(status)
     }
 }
 

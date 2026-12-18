@@ -88,7 +88,7 @@ class Service(unittest.TestCase):
         self.assertEqual(self.store.ROOT, self.home)
         with self.store.db() as con:
             con.execute("DELETE FROM history")
-        for filename in ("keys.json", "memory.json", "config.json"):
+        for filename in ("keys.json", "memory.json", "config.json", "writing.json"):
             self.store.write(filename, {})
         self.cloud_calls.clear()
         self.audio_calls.clear()
@@ -112,6 +112,40 @@ class Service(unittest.TestCase):
         result = self.client.get(path, headers=self.auth)
         self.assertEqual(result.status_code, 200, result.text)
         return result.json()
+
+    def test_command_is_private_and_never_returns_instruction_on_failure(self):
+        item = {"selection": "A test.", "instruction": "Make it friendly"}
+        self.assertEqual(self.post("/command", item)["output"], "")
+        self.assertEqual(self.post("/command", item | {"instruction": "大写。"})["output"], "A TEST.")
+        self.enable_cloud()
+        type(self).reply = "Welcome!"
+        self.assertEqual(self.post("/command", item)["output"], "Welcome!")
+        body = json.loads(self.cloud_calls[-1].content)
+        self.assertEqual(json.loads(body["messages"][1]["content"]), item)
+        self.assertEqual(self.get("/history")["items"], [])
+        self.assertEqual(self.client.post("/command", headers=self.auth,
+                         json=item | {"selection": ""}).status_code, 422)
+
+    def test_rule_changes_are_live_and_snippets_are_not_context(self):
+        self.enable_cloud()
+        rule = {"kind": "snippet", "key": "template", "value": "Line one\\nLine two"}
+        self.store.write("writing.json", {"version": 1, "rules": [rule]})
+        reply = self.post("/finish", self.utterance("Template。"))
+        self.assertEqual(reply["output"], rule["value"])
+        self.assertEqual(self.store.recent(), [])
+        self.assertFalse(self.cloud_calls)
+        self.store.write("writing.json", {"version": 1, "rules": [dict(rule, value="New")]})
+        self.assertEqual(self.post("/finish", self.utterance("template"))["output"], "New")
+        self.store.write("config.json", {"polish_level":"raw"})
+        self.assertEqual(self.post("/finish", self.utterance("Template"))["output"], "Template")
+
+    def test_one_click_correction_requires_verified_edit(self):
+        data = self.utterance("Use Data Bricks")
+        self.post("/finish", data)
+        item = {"id": data["id"], "final": "Use Databricks"}
+        self.assertEqual(self.post("/edit", item)["suggestion"], [])
+        self.post("/delivered", {"id": data["id"], "total_ms": 320})
+        self.assertEqual(self.post("/edit", item)["suggestion"], ["Data Bricks", "Databricks"])
 
     def test_schema_and_private_modes(self):
         self.enable_cloud()

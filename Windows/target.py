@@ -257,6 +257,14 @@ class Target:
             return 0
         return min(32, max(0, int(config.get("ocr_lines", 6))))
 
+    def selection(self):
+        if not self.field or not self.field.writable or not self.field.anchor or _focus() != self.field:
+            return ""
+        value = _focus(self.field)
+        if value and len(value) <= 4000 and hash(value) == self.field.anchor.fingerprint[1]:
+            return value
+        return ""
+
     def context(self, config):
         if not self.field:
             return {}

@@ -11,6 +11,7 @@ struct InputAnchor: Equatable {
     let leftOffset: Int
     let rightOffset: Int
     let selectionLength: Int
+    let selectionHash: Int
 
     init?(_ value: String, selection: NSRange, reportedCount: Int?, rich: Bool,
           skippedLeft: Int = 0, skippedRight: Int = 0) {
@@ -32,6 +33,7 @@ struct InputAnchor: Equatable {
         leftOffset = skippedLeft + cursor - before.utf16.count
         rightOffset = skippedRight + suffix.utf16.count - after.utf16.count
         selectionLength = selection.length
+        selectionHash = s.substring(with: NSRange(location: cursor, length: selection.length)).hashValue
     }
 
     // Only the inserted span may change. Don't learn the existing field, a
@@ -468,6 +470,22 @@ final class ContextBridge {
 
     func cancel(_ id: UUID) {
         sessions.removeValue(forKey: id)?.cancel()
+    }
+
+    func selected(_ id: UUID, completion: @escaping (String?) -> Void) {
+        guard let session = sessions[id] else { completion(nil); return }
+        Task { @MainActor in
+            let original = await session.target.value
+            let selected = await Task.detached {
+                guard let original, let anchor = original.anchor, (1...4000).contains(anchor.selectionLength),
+                      let client = NSRunningApplication(processIdentifier: original.pid),
+                      let now = FocusedInput.current(client), now.sameTarget(original), let field = now.field,
+                      let text = FieldAX.attr(field, kAXSelectedTextAttribute) as? String,
+                      text.hashValue == anchor.selectionHash else { return nil as String? }
+                return text
+            }.value
+            if sessions[id] === session { completion(selected) }
+        }
     }
 
     func collect(_ id: UUID, completion: @escaping ([String: String]) -> Void) {

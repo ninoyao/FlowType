@@ -10,6 +10,7 @@ from PySide6.QtWidgets import (
 )
 
 import library
+import writing_tools
 import storage as store
 from hud import icon
 from hub_settings import Settings
@@ -452,6 +453,7 @@ class Hub(QMainWindow):
             kinds = {"all": t("All", "全部"), "dictate": t("Dictation", "听写"),
                      "translate": t("Translation", "翻译"), "edited": t("Edited", "已改写")}
         else:
+            self.header.addWidget(button(t("Writing tools", "写作工具"), lambda: writing_tools.show(self)))
             self.header.addWidget(button(t("+  New term", "+  新词"), self.add_words, "primary"))
             kinds = {"all": t("All", "全部"), "custom": t("Custom", "手动添加"), "learned": t("Learned", "自动添加")}
         self.kind = combo(kinds, "all")
@@ -544,7 +546,7 @@ class Hub(QMainWindow):
         if item["mode"] == "translate":
             badge = t("Translated", "已译英") if status == "ok" else t("Translation unavailable", "翻译未完成")
         else:
-            badge = {"fast": t("Fast path", "短句加速"), "raw": t("Verbatim", "原样"),
+            badge = {"snippet": t("Snippet", "快捷短语"), "fast": t("Fast path", "短句加速"), "raw": t("Verbatim", "原样"),
                      "guarded": t("Safety fallback", "校验回退"), "timeout": t("Local fallback", "本地回退"),
                      "error": t("Local fallback", "本地回退"), "offline": t("Local cleanup", "本地整理"),
                      "ok": t("Polished", "已润色")}.get(status, t("Dictation", "听写"))
@@ -568,6 +570,8 @@ class Hub(QMainWindow):
             body.adjust()
             if show and not details.layout():
                 content = column(details, spacing=8)
+                content.addWidget(button(t("Add correction", "添加纠错"), lambda: writing_tools.show(
+                    self, item["output"] if item["final"] else item["raw"], result)))
                 for key, title in [("output", t("Before edits", "输入时")), ("raw", t("Original transcript", "识别原稿"))]:
                     if key == "output" and not item["final"]:
                         continue
