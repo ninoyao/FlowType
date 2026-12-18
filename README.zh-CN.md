@@ -1,12 +1,26 @@
 # FlowType
 
-[English](README.md) · **简体中文** · [1.3 更新说明](CHANGELOG.md)
+[English](README.md) · **简体中文**
 
-**Windows x64 预览版** · [安装和测试 Windows 托盘应用](Windows/README.zh-CN.md)。使用右 Ctrl 或 F8 听写。下文适用于 macOS。
+**FlowType 是一款支持 macOS 和 Windows 的语音输入工具。** 轻按快捷键开始说话，再按一次，文字就会插入光标所在的位置。你可以说普通话、英语，也可以在一句话里中英文混说。
 
-FlowType 是一款原生 macOS 菜单栏语音输入工具。轻按 Fn，中英文混着说，再按一次即可把文字插入光标处。本地听写无需 API 密钥。
+语音识别在电脑本地运行，离线听写无需 API 密钥。两个版本都支持个人词典和历史记录搜索，也可以按需开启润色和翻译。
 
-适用于 Apple Silicon 和 macOS 15 及以上。应用安装在 `~/Applications/FlowType.app`。登录后，菜单栏的白色波形图标和本地识别服务分别启动。菜单与设置直接读取磁盘，模型加载期间也可使用。
+| | macOS | Windows |
+| --- | --- | --- |
+| 版本 | 正式版 · 菜单栏 | 预览版 · 系统托盘 |
+| 系统要求 | Apple Silicon · macOS 15 及以上 | Windows 10 或 11 · x64 |
+| 默认快捷键 | **Fn** | **右 Ctrl**（可在「设置 → 常规」改为 F8） |
+| 语音识别 | Apple Silicon（MLX） | CPU 或兼容的 NVIDIA 显卡（CUDA） |
+| 开始使用 | [在 macOS 上安装](#macos-使用指南) | [在 Windows 上安装](Windows/README.zh-CN.md) |
+
+[下载双平台源码 ZIP](https://github.com/ninoyao/FlowType/archive/refs/heads/main.zip) · [1.3 更新说明](CHANGELOG.md) · [MIT 许可证](LICENSE)
+
+## macOS 使用指南
+
+下文介绍 Mac 版。Windows 用户请查看 [Windows 使用指南](Windows/README.zh-CN.md)，了解安装步骤、快捷键、隐私设置和故障排查方法。
+
+应用安装在 `~/Applications/FlowType.app`。登录后，菜单栏的白色波形图标和本地识别服务分别启动。菜单与设置直接读取磁盘，模型加载期间也可使用。
 
 ## 让 AI Agent 安装 · Install with an agent
 

@@ -2,15 +2,27 @@
 
 **English** · [简体中文](README.zh-CN.md)
 
-**Windows x64 preview** · [Install and test the Windows tray app](Windows/README.md). Use Right Ctrl or F8 to dictate. The instructions below cover macOS.
+**FlowType is a voice typing app for macOS and Windows.** Speak in English, Mandarin, or both in the same sentence. Tap your shortcut to start, then tap again to insert the text at your cursor.
 
-FlowType is a native macOS menu bar app for voice typing. Tap **Fn**, speak in English, Mandarin, or both in the same sentence, then tap **Fn** again to insert the text at your cursor.
+Speech recognition runs on your computer. Offline dictation needs no API key. Both versions support a personal dictionary, searchable history and optional rewriting and translation.
 
-Speech recognition runs on your Mac. The model stays loaded between sessions and the microphone turns off after each recording. You can dictate offline without an API key, add names and technical terms to a personal dictionary, and optionally connect a model for rewriting or translation.
+| | macOS | Windows |
+| --- | --- | --- |
+| Availability | Stable · menu bar | Preview · system tray |
+| Requirements | Apple Silicon · macOS 15 or later | Windows 10 or 11 · x64 |
+| Default shortcut | **Fn** | **Right Ctrl** (switch to F8 in Settings → General) |
+| Speech recognition | Apple Silicon via MLX | CPU or compatible NVIDIA GPU via CUDA |
+| Get started | [Install on macOS](#install) | [Install on Windows](Windows/README.md) |
 
-**Apple Silicon · macOS 15 or later · [MIT](LICENSE)**
+[Download source ZIP for both platforms](https://github.com/ninoyao/FlowType/archive/refs/heads/main.zip) · [What’s new in 1.3](CHANGELOG.md) · [MIT license](LICENSE)
 
-[What’s new in 1.3](CHANGELOG.md) · [Install](#install) · [First dictation](#first-dictation) · [Shortcuts](#shortcuts) · [Privacy](#privacy) · [Maintenance](#maintenance)
+## macOS guide
+
+The rest of this page covers the Mac app. The [Windows guide](Windows/README.md) covers setup, shortcuts, privacy and troubleshooting on Windows.
+
+[Install](#install) · [First dictation](#first-dictation) · [Shortcuts](#shortcuts) · [Privacy](#privacy) · [Maintenance](#maintenance)
+
+On macOS, the speech model stays loaded between sessions and the microphone turns off after each recording.
 
 ## Install
 
