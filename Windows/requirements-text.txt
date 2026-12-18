@@ -1,0 +1,6 @@
+llama-cpp-python @ https://github.com/abetlen/llama-cpp-python/releases/download/v0.3.19/llama_cpp_python-0.3.19-cp312-cp312-win_amd64.whl#sha256=1843b30d90e35296dbd9bd0b2b753b42f0fafa6aec6d2b1c0fff352f801bc89b
+diskcache==5.6.4
+Jinja2==3.1.6
+MarkupSafe==3.0.4
+numpy==2.5.5
+typing-extensions==4.16.0

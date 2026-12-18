@@ -180,11 +180,11 @@ def completion(engine, body):
             ]}
 
 
-def worker(source, sink):
+def worker(source, sink, engine_factory=None):
     """Private, one-request-at-a-time UTF-8 JSON pipe. No checkout or network required."""
     error = b'{"error":true}\n'
     try:
-        engine = Engine(model_path(DEFAULT_SIZE))
+        engine = engine_factory() if engine_factory is not None else Engine(model_path(DEFAULT_SIZE))
         completion(engine, {"model": ALIAS, "max_tokens": 24, "messages": [
             {"role": "system", "content": "清理口述内容。"},
             {"role": "user", "content": '{"raw":"嗯，明天开会。"}'},
@@ -216,7 +216,7 @@ def worker(source, sink):
     return 0
 
 
-def pipe_entry():
+def pipe_entry(engine_factory=None):
     # Reserve the original stdout for protocol frames. Silence both Python
     # prints and native progress output before importing MLX or its tokenizer.
     os.environ.update(HF_HOME=str(ROOT / "hf"), HF_HUB_OFFLINE="1", TRANSFORMERS_OFFLINE="1",
@@ -225,7 +225,7 @@ def pipe_entry():
     with os.fdopen(os.dup(1), "wb") as sink, open(os.devnull, "wb") as null:
         os.dup2(null.fileno(), 1)
         try:
-            return worker(sys.stdin.buffer, sink)
+            return worker(sys.stdin.buffer, sink, engine_factory)
         except BrokenPipeError:
             return 0
 

@@ -1,4 +1,4 @@
-"""Optional, isolated MLX text worker. One pipe, one request in flight, no port."""
+"""Optional, isolated text worker. One pipe, one request in flight, no port."""
 import asyncio
 import json
 import os
@@ -11,6 +11,7 @@ class TextWorker:
         self.root = support / "local-model"
         self.python = self.root / "venv/bin/python"
         self.script = support / "service/local_model.py"
+        self.cwd = None
         self.process = None
         self.startup = None
         self.gate = asyncio.Lock()
@@ -33,14 +34,17 @@ class TextWorker:
         try:
             # Avoid inheriting tokens, proxy settings or Python import overrides.
             env = {k: os.environ[k] for k in ("HOME", "PATH", "TMPDIR", "LANG") if k in os.environ}
+            if os.name == "nt":
+                env.update({k: os.environ[k] for k in ("SYSTEMROOT", "TEMP", "TMP") if k in os.environ})
             env.update(HF_HOME=str(self.root / "hf"), HF_HUB_OFFLINE="1",
                        TRANSFORMERS_OFFLINE="1", HF_HUB_DISABLE_TELEMETRY="1",
                        TOKENIZERS_PARALLELISM="false")
             async with asyncio.timeout(45):
                 self.process = await asyncio.create_subprocess_exec(
-                    self.python, "-I", "-B", "-u", self.script, "worker",
+                    self.python, "-I", "-B", "-u", "-X", "utf8", self.script, "worker",
                     stdin=asyncio.subprocess.PIPE, stdout=asyncio.subprocess.PIPE,
-                    stderr=asyncio.subprocess.DEVNULL, env=env)
+                    stderr=asyncio.subprocess.DEVNULL, env=env, cwd=self.cwd,
+                    creationflags=0x08000000 if os.name == "nt" else 0)
                 if json.loads(await self.process.stdout.readline()) == {"ready": True}:
                     return True
         except (OSError, ValueError, TimeoutError):

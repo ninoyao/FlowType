@@ -2,6 +2,8 @@
 
 [English](README.md) · **简体中文** · [1.3 更新说明](CHANGELOG.md)
 
+**Windows x64 预览版** · [安装和测试 Windows 托盘应用](Windows/README.zh-CN.md)。使用右 Ctrl 或 F8 听写。下文适用于 macOS。
+
 FlowType 是一款原生 macOS 菜单栏语音输入工具。轻按 Fn，中英文混着说，再按一次即可把文字插入光标处。本地听写无需 API 密钥。
 
 适用于 Apple Silicon 和 macOS 15 及以上。应用安装在 `~/Applications/FlowType.app`。登录后，菜单栏的白色波形图标和本地识别服务分别启动。菜单与设置直接读取磁盘，模型加载期间也可使用。

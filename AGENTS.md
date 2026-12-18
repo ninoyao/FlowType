@@ -1,5 +1,9 @@
 # FlowType · Agent installation and maintenance
 
+For Windows x64, see [Windows/README.md](Windows/README.md) or [Windows/README.zh-CN.md](Windows/README.zh-CN.md).
+Use the per-user Windows installer and diagnostics there. Run the synthetic tests without touching the
+microphone or user documents. Keep real microphone testing opt-in. The installation instructions below cover macOS.
+
 这是可安装的完整项目。收到安装请求时，先检查已有安装，复用下方脚本，无需重新开发。普通听写无需密钥。不要把个人数据带到另一台电脑。用用户的语言报告结果。
 
 FlowType is an existing bilingual menu bar app. For installation requests, use the shipped installer. No scaffolding, source edits, GitHub credentials, separate API server, manual model conversion or Apple developer account are needed. A ZIP extraction works. Run from the directory containing this file. Keep changes inside the requested scope. See [README.md](README.md) for user-facing behavior and data handling.

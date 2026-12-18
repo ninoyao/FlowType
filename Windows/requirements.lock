@@ -1,0 +1,112 @@
+annotated-doc==0.0.7
+    # via fastapi
+annotated-types==0.8.0
+    # via pydantic
+anyio==4.16.0
+    # via
+    #   fastapi
+    #   httpx
+    #   starlette
+certifi==2026.11.20
+    # via
+    #   httpcore
+    #   httpx
+cffi==2.1.1
+    # via sounddevice
+colorama==0.4.6
+    # via tqdm
+comtypes==1.5.0
+    # via
+    #   -r Windows/requirements-target.txt
+    #   pycaw
+fastapi==0.168.2
+    # via -r Windows/requirements.txt
+flatbuffers==26.12.11
+    # via onnxruntime
+h11==0.16.0
+    # via httpcore
+httpcore==1.0.9
+    # via httpx
+httpx==0.29.0
+    # via -r Windows/requirements.txt
+idna==3.22
+    # via
+    #   anyio
+    #   httpx
+numpy==2.5.5
+    # via
+    #   -r Windows/requirements.txt
+    #   onnxruntime
+    #   opencv-python
+    #   rapidocr-onnxruntime
+    #   shapely
+    #   soxr
+onnxruntime==1.32.0
+    # via rapidocr-onnxruntime
+opencv-python==5.1.0.95
+    # via rapidocr-onnxruntime
+opentelemetry-api==1.46.2
+    # via fastapi
+packaging==26.4
+    # via onnxruntime
+pillow==13.0.0
+    # via rapidocr-onnxruntime
+protobuf==7.37.0
+    # via onnxruntime
+psutil==7.2.2
+    # via pycaw
+pycaw==20260927
+    # via -r Windows/requirements.txt
+pyclipper==1.4.0
+    # via rapidocr-onnxruntime
+pycparser==3.12
+    # via cffi
+pydantic==2.14.4
+    # via fastapi
+pydantic-core==2.50.5
+    # via pydantic
+pypinyin==0.55.0
+    # via -r Windows/requirements.txt
+pyside6-essentials==6.12.1
+    # via -r Windows/requirements.txt
+pywin32==312
+    # via -r Windows/requirements-target.txt
+pyyaml==6.0.5
+    # via rapidocr-onnxruntime
+rapidocr-onnxruntime==1.4.4
+    # via -r Windows/requirements-target.txt
+regex==2026.12.10
+    # via -r Windows/requirements.txt
+shapely==2.2.0
+    # via rapidocr-onnxruntime
+sherpa-onnx==2.0.4
+    # via -r Windows/requirements-asr.txt
+sherpa-onnx-core==2.0.4
+    # via
+    #   -r Windows/requirements-asr.txt
+    #   sherpa-onnx
+shiboken6==6.12.1
+    # via pyside6-essentials
+six==1.17.0
+    # via rapidocr-onnxruntime
+sounddevice==0.5.6
+    # via -r Windows/requirements.txt
+soxr==1.2.0
+    # via -r Windows/requirements.txt
+starlette==1.10.0
+    # via fastapi
+tqdm==4.70.2
+    # via rapidocr-onnxruntime
+typing-extensions==4.16.0
+    # via
+    #   anyio
+    #   fastapi
+    #   opentelemetry-api
+    #   pydantic
+    #   pydantic-core
+    #   starlette
+    #   typing-inspection
+typing-inspection==0.4.5
+    # via
+    #   fastapi
+    #   pydantic

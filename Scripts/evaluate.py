@@ -237,11 +237,14 @@ def main(argv=None):
         with redirect_stdout(None), redirect_stderr(None):
             import policy
             if args.history:
-                home = Path(os.environ.get("FLOWTYPE_HOME", Path.home() / ".config/flowtype"))
-                rows = history_rows(home / "history.sqlite3")
+                default = Path(os.environ["LOCALAPPDATA"]) / "FlowType" if os.name == "nt" else Path.home() / ".config/flowtype"
+                home = Path(os.environ.get("FLOWTYPE_HOME", default))
+                # Close a partially consumed cursor even if a policy raises.
+                with closing(history_rows(home / "history.sqlite3")) as rows:
+                    report = evaluate(rows, policy, history=True, level=args.level)
             else:
                 rows = json.loads(FIXTURES.read_text(encoding="utf-8"))
-            report = evaluate(rows, policy, history=args.history, level=args.level)
+                report = evaluate(rows, policy, history=False, level=args.level)
     except Exception:
         print("Evaluation failed. Check the Python environment and local data source.", file=sys.stderr)
         return 1

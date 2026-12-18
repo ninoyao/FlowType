@@ -2,6 +2,8 @@
 
 **English** · [简体中文](README.zh-CN.md)
 
+**Windows x64 preview** · [Install and test the Windows tray app](Windows/README.md). Use Right Ctrl or F8 to dictate. The instructions below cover macOS.
+
 FlowType is a native macOS menu bar app for voice typing. Tap **Fn**, speak in English, Mandarin, or both in the same sentence, then tap **Fn** again to insert the text at your cursor.
 
 Speech recognition runs on your Mac. The model stays loaded between sessions and the microphone turns off after each recording. You can dictate offline without an API key, add names and technical terms to a personal dictionary, and optionally connect a model for rewriting or translation.

@@ -1,0 +1,11 @@
+-r requirements-asr.txt
+-r requirements-target.txt
+PySide6-Essentials==6.12.1
+numpy==2.5.5
+pycaw==20260927
+sounddevice==0.5.6
+soxr==1.2.0
+fastapi==0.168.2
+httpx==0.29.0
+pypinyin==0.55.0
+regex==2026.12.10

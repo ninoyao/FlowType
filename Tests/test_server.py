@@ -30,6 +30,23 @@ def wav(amplitude=1024, rate=16000):
 
 
 class Service(unittest.TestCase):
+    def assert_private(self, path):
+        if os.name != "nt":
+            self.assertEqual(path.stat().st_mode & 0o077, 0)
+            return
+        # Windows synthesizes POSIX mode bits. Inspect who can access the file.
+        import win32security as security
+        sd = security.GetFileSecurity(str(path), security.DACL_SECURITY_INFORMATION |
+                                      security.OWNER_SECURITY_INFORMATION)
+        allowed = {"S-1-5-18", "S-1-5-32-544", "S-1-3-4",
+                   security.ConvertSidToStringSid(sd.GetSecurityDescriptorOwner())}
+        acl = sd.GetSecurityDescriptorDacl()
+        self.assertIsNotNone(acl)
+        for index in range(acl.GetAceCount()):
+            (kind, _), _, sid = acl.GetAce(index)
+            if kind == security.ACCESS_ALLOWED_ACE_TYPE:
+                self.assertIn(security.ConvertSidToStringSid(sid), allowed)
+
     @classmethod
     def setUpClass(cls):
         cls.home = Path(cls.enterClassContext(tempfile.TemporaryDirectory()))
@@ -156,7 +173,7 @@ class Service(unittest.TestCase):
         self.assertEqual(self.get("/history")["items"], [])
         self.assertFalse(self.audio_calls or self.cloud_calls)
         for name in (".token", "history.sqlite3", "config.json"):
-            self.assertEqual((self.home / name).stat().st_mode & 0o077, 0)
+            self.assert_private(self.home / name)
 
     def test_audio_and_hotwords(self):
         self.store.write("config.json", {"vocabulary": ["Swift", "FlowType"]})
@@ -347,7 +364,7 @@ class Service(unittest.TestCase):
         self.assertEqual(memory["samples"], 7)
         self.assertEqual(memory["edits"], 1)
         self.assertFalse(self.cloud_calls)
-        self.assertEqual((self.home / "memory.json").stat().st_mode & 0o077, 0)
+        self.assert_private(self.home / "memory.json")
 
 
 if __name__ == "__main__":

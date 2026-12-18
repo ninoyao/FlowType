@@ -8,8 +8,9 @@ import time
 from contextlib import contextmanager
 from pathlib import Path
 
-ROOT = Path(os.environ.get("FLOWTYPE_HOME", Path.home() / ".config/flowtype"))
-SUPPORT = Path.home() / "Library/Application Support/FlowType"
+_default = Path(os.environ["LOCALAPPDATA"]) / "FlowType" if os.name == "nt" else Path.home() / ".config/flowtype"
+ROOT = Path(os.environ.get("FLOWTYPE_HOME", _default))
+SUPPORT = ROOT if os.name == "nt" else Path.home() / "Library/Application Support/FlowType"
 MODEL = SUPPORT / "model"
 DEFAULTS = {
     "polish_level": "natural", "fast_path": True, "app_style": True, "learn_fillers": True,
@@ -17,6 +18,8 @@ DEFAULTS = {
     "mute": False, "sound": True, "sound_volume": 0.55, "provider": "openai", "model": "deepseek-flash",
     "base_url": "https://api.deepseek.com/v1", "timeout_ms": 1800, "vocabulary": [],
 }
+if os.name == "nt":
+    DEFAULTS.update(trigger_key="rctrl", chat_ocr=False)
 
 
 def read(name, fallback=None):
@@ -30,10 +33,23 @@ def read(name, fallback=None):
 
 
 def write(name, data):
-    with tempfile.NamedTemporaryFile(mode="w", dir=ROOT, delete=False, encoding="utf-8") as f:
-        json.dump(data, f, ensure_ascii=False, indent=2)
-        f.write("\n")
-    os.replace(f.name, ROOT / name)
+    f = tempfile.NamedTemporaryFile(mode="w", dir=ROOT, delete=False, encoding="utf-8")
+    try:
+        with f:
+            json.dump(data, f, ensure_ascii=False, indent=2)
+            f.write("\n")
+        # Windows readers can briefly deny delete sharing. Keep the old file
+        # intact until the atomic rename succeeds, including for keys.json.
+        for attempt in range(5):
+            try:
+                os.replace(f.name, ROOT / name)
+                return
+            except PermissionError as exc:
+                if getattr(exc, "winerror", None) not in (5, 32) or attempt == 4:
+                    raise
+                time.sleep(.01 * 2 ** attempt)
+    finally:
+        Path(f.name).unlink(missing_ok=True)
 
 
 def settings():
@@ -67,7 +83,8 @@ def db():
 def setup():
     os.umask(0o077)
     ROOT.mkdir(mode=0o700, parents=True, exist_ok=True)
-    ROOT.chmod(0o700)
+    if os.name != "nt":
+        ROOT.chmod(0o700)
     if not (ROOT / "config.json").exists():
         write("config.json", DEFAULTS)
     if not (ROOT / ".token").exists():
